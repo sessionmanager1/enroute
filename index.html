@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enroute Mara Safaris | Luxury African Safaris in Kenya, Tanzania &amp; Beyond</title>
+<meta name="description" content="Enroute Mara Safaris offers luxury African safaris, game drives, balloon safaris, cultural visits and safari lodges across Kenya, Tanzania, Uganda, Rwanda and Botswana.">
+<link rel="icon" href="https://i.ibb.co/DPQX6Dfm/IMG-20261220-WA0000.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* ===== Tokens ===== */
+:root{--red:#b3121f;--red-d:#7d0a14;--red-l:#e0303c;--ink:#2a1517;--mut:#6b5a5c;--bg:#fff;--soft:#fbf4f3;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;
+--sh:0 10px 30px rgba(125,10,20,.12)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:700}
+section{padding:88px 6vw}
+.wrap{max-width:1200px;margin:auto}
+.head{max-width:640px;margin-bottom:40px}
+.head h2{font-size:clamp(2rem,4.4vw,3.2rem);color:var(--red-d)}
+.head p{color:var(--mut);margin-top:10px}
+:focus-visible{outline:3px solid var(--red-l);outline-offset:3px}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 .95rem var(--sans);padding:14px 28px;border-radius:50px;
+background:linear-gradient(135deg,var(--red-l),var(--red-d));color:#fff;box-shadow:0 8px 20px rgba(179,18,31,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(179,18,31,.45)}
+.btn.ghost{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1.5px solid #fff;box-shadow:none}
+.btn.sm{padding:10px 20px;font-size:.85rem}
+/* ===== Nav ===== */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 6vw;transition:.3s;color:#fff}
+nav.solid{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 2px 18px rgba(0,0,0,.08)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.25rem var(--serif)}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500;font-size:.92rem}
+nav ul a{padding:6px 0;border-bottom:2px solid transparent;transition:.25s}
+nav ul a:hover{border-color:var(--red-l)}
+#burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+#burger span{position:absolute;left:10px;right:10px;height:2.5px;background:currentColor;border-radius:2px;transition:.3s}
+#burger span:nth-child(1){top:14px}#burger span:nth-child(2){top:21px}#burger span:nth-child(3){top:28px}
+#burger.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
+@media(max-width:940px){
+#burger{display:block}
+nav ul{position:fixed;inset:0 0 0 30%;background:#fff;color:var(--ink);flex-direction:column;justify-content:center;padding:40px;gap:22px;font-size:1.15rem;transform:translateX(100%);transition:transform .4s;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+nav ul.open{transform:none}
+}
+/* ===== Hero ===== */
+.hero{min-height:100svh;display:flex;align-items:center;color:#fff;padding-top:100px;
+background:linear-gradient(105deg,rgba(30,4,8,.82),rgba(30,4,8,.35)),url(https://i.ibb.co/DPQX6Dfm/IMG-20261220-WA0000.jpg) center/cover}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);max-width:12em;margin:14px 0 18px}
+.hero .co{font-weight:700;letter-spacing:.14em;font-size:.9rem}
+.hero p.sub{max-width:34em;font-size:1.1rem;opacity:.92;margin-bottom:30px}
+.hero .in>*{animation:rise .9s both}
+.hero .in>*:nth-child(2){animation-delay:.15s}.hero .in>*:nth-child(3){animation-delay:.3s}.hero .in>*:nth-child(4){animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+/* ===== Cards / grids ===== */
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .6s}
+.card:hover .ph img{transform:scale(1.07)}
+.card .tx{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.5rem;color:var(--red-d)}
+.card p{color:var(--mut);font-size:.93rem;flex:1}
+.card .btn{align-self:flex-start;margin-top:8px}
+.tint{background:var(--soft)}
+.country{font:700 1.7rem var(--serif);color:var(--red);margin:36px 0 16px;border-bottom:2px solid #f0d4d4;padding-bottom:6px}
+/* gallery */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tabs button{border:1.5px solid var(--red);background:#fff;color:var(--red);padding:9px 20px;border-radius:50px;font:700 .88rem var(--sans);cursor:pointer;transition:.25s}
+.tabs button.on,.tabs button:hover{background:var(--red);color:#fff}
+.gal{columns:3 260px;column-gap:16px}
+.gal figure{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--soft);min-height:120px}
+.gal img{width:100%;height:auto;transition:transform .5s,opacity .6s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figure::after{content:"View";position:absolute;inset:auto 0 0;padding:30px 14px 12px;color:#fff;font-weight:700;font-size:.85rem;background:linear-gradient(transparent,rgba(125,10,20,.85));opacity:0;transition:.3s}
+.gal figure:hover::after{opacity:1}
+.agrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.agrid figure{aspect-ratio:4/3;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--soft)}
+.agrid img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .6s}
+.agrid figure:hover img{transform:scale(1.08)}
+img.lz{opacity:0}img.lz.ok{opacity:1}
+/* fees */
+.fees{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,320px))}
+.fee{background:#fff;border-radius:22px;padding:34px;text-align:center;border-top:6px solid var(--red);box-shadow:var(--sh)}
+.fee b{display:block;font:700 3.4rem var(--serif);color:var(--red)}
+.fee span{font-weight:700;font-size:1.1rem}
+/* about */
+.about{display:grid;gap:44px;grid-template-columns:1fr 1fr;align-items:center}
+.about img{border-radius:26px;box-shadow:var(--sh);aspect-ratio:4/5;object-fit:cover;width:100%}
+.about ul{list-style:none;display:grid;gap:10px;margin:20px 0;padding:0}
+.about li{padding-left:28px;position:relative}
+.about li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--red-l),var(--red-d))}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+/* form */
+form{background:#fff;border-radius:24px;padding:32px;box-shadow:var(--sh);display:grid;gap:16px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:700;font-size:.85rem}
+input,select,textarea{font:400 1rem var(--sans);padding:13px 14px;border:1.5px solid #e6cfcf;border-radius:12px;background:#fffafa;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(179,18,31,.15)}
+#fmsg{grid-column:1/-1;color:var(--red-d);font-weight:700}
+@media(max-width:640px){form{grid-template-columns:1fr;padding:22px}}
+/* footer */
+footer{background:var(--red-d);color:#f5dede;padding:64px 6vw 24px}
+footer .cols{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:1200px;margin:auto}
+footer h4{font:700 1.3rem var(--serif);color:#fff;margin-bottom:12px}
+footer ul{list-style:none;padding:0;display:grid;gap:7px;font-size:.92rem}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .brand img{border-color:#fff}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.2);margin-top:40px;padding-top:20px;font-size:.85rem}
+/* modal + lightbox */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(15,2,4,.93);display:none;align-items:center;justify-content:center;padding:20px}
+.ov.on{display:flex}
+#lb img{max-width:min(92vw,1200px);max-height:80vh;object-fit:contain;border-radius:10px;transition:opacity .3s,transform .3s}
+#lb img.out{opacity:0;transform:scale(.97)}
+.lbb{position:absolute;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--red-l),var(--red-d));width:54px;height:54px;border-radius:50%;font-size:1.7rem;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.6);transition:transform .2s}
+.lbb:hover{transform:scale(1.1)}
+#prev{left:18px;top:50%;margin-top:-27px}#next{right:18px;top:50%;margin-top:-27px}#close{top:18px;right:18px;width:46px;height:46px;font-size:1.3rem}
+#cnt{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-weight:700}
+#cap{position:absolute;top:26px;left:24px;color:#fff;font:700 1.2rem var(--serif)}
+@media(max-width:600px){.lbb{width:44px;height:44px}#prev{left:8px}#next{right:8px}}
+.dm{background:#fff;border-radius:24px;max-width:560px;width:100%;overflow:hidden;max-height:90vh;overflow-y:auto}
+.dm img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dm div{padding:26px;display:grid;gap:12px}
+.dm h3{font-size:2rem;color:var(--red-d)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#home"><img src="https://i.ibb.co/DPQX6Dfm/IMG-20261220-WA0000.jpg" alt="Enroute Mara Safaris logo"><span>Enroute Mara Safaris</span></a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul id="menu">
+    <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#destinations">Destinations</a></li>
+    <li><a href="#experiences">Safari Experiences</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#accommodation">Accommodation</a></li>
+    <li><a href="#fees">Park Fees</a></li><li><a href="#contact">Contact Us</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap"><div class="in">
+    <span class="co">ENROUTE MARA SAFARIS</span>
+    <h1>Discover Africa. Experience the Extraordinary.</h1>
+    <p class="sub">Luxury African Safaris, Unforgettable Wildlife Encounters, and Extraordinary Adventures Across East and Southern Africa.</p>
+    <div class="cta"><a class="btn" href="#experiences">Explore Safaris</a><a class="btn ghost" href="#contact">Plan Your Safari</a></div>
+  </div></div>
+</header>
+
+<section id="about"><div class="wrap about">
+  <img id="aboutImg" alt="Safari with Enroute Mara Safaris" loading="lazy">
+  <div>
+    <div class="head" style="margin-bottom:0"><h2>Safaris planned around you</h2></div>
+    <p style="margin-top:14px">Enroute Mara Safaris is an African safari and travel company offering memorable wildlife adventures, cultural experiences, scenic destinations and safari accommodation across Africa. From the plains of the Maasai Mara to the shores of the Indian Ocean, every journey is shaped by people who know the land.</p>
+    <ul>
+      <li>Exceptional safari experiences led by professional guides</li>
+      <li>Personalized travel planning for every group and budget</li>
+      <li>Wildlife and nature exploration in Africa's finest parks</li>
+      <li>Authentic cultural experiences with local communities</li>
+    </ul>
+    <a class="btn" href="#contact">Start planning</a>
+  </div>
+</div></section>
+
+<section id="destinations" class="tint"><div class="wrap">
+  <div class="head"><h2>Where we take you</h2><p>Choose a destination to read more, then send us an enquiry.</p></div>
+  <div id="dest"></div>
+</div></section>
+
+<section id="experiences"><div class="wrap">
+  <div class="head"><h2>Safari experiences</h2><p>Each experience opens a photo gallery you can browse.</p></div>
+  <div class="grid" id="exp"></div>
+</div></section>
+
+<section id="gallery" class="tint"><div class="wrap">
+  <div class="head"><h2>Safari gallery</h2><p>Tap any photo to open it full screen.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="accommodation"><div class="wrap">
+  <div class="head"><h2>Safari lodges, camps and hotels</h2><p>Comfortable stays in the heart of the wild.</p></div>
+  <div class="agrid" id="acc"></div>
+</div></section>
+
+<section id="fees" class="tint"><div class="wrap">
+  <div class="head"><h2>Park fees</h2></div>
+  <div class="fees" id="feeList"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="head"><h2>Plan your safari</h2><p>Tell us about your trip and we will get back to you.</p></div>
+  <form id="enq">
+    <label>Name<input name="Name" required autocomplete="name"></label>
+    <label>Email<input type="email" name="Email" required autocomplete="email"></label>
+    <label>Phone number<input type="tel" name="Phone" required autocomplete="tel"></label>
+    <label>Country<input name="Country" required autocomplete="country-name"></label>
+    <label>Destination<select name="Destination" id="fdest" required></select></label>
+    <label>Travel date<input type="date" name="Travel date" required></label>
+    <label>Number of guests<input type="number" min="1" name="Guests" value="2" required></label>
+    <label>Safari type<select name="Safari type" required><option>Wildlife game drive</option><option>Sundowner</option><option>Cultural and village visit</option><option>Hot air balloon safari</option><option>Luxury accommodation stay</option><option>Custom safari</option></select></label>
+    <label class="full">Message<textarea name="Message" rows="4"></textarea></label>
+    <div class="full"><button class="btn" type="submit">Send Enquiry</button></div>
+    <p id="fmsg" role="status"></p>
+  </form>
+</div></section>
+
+<footer>
+  <div class="cols">
+    <div><a class="brand" href="#home" style="color:#fff"><img src="https://i.ibb.co/DPQX6Dfm/IMG-20261220-WA0000.jpg" alt="Enroute Mara Safaris logo"><span>Enroute Mara Safaris</span></a>
+    <p style="margin-top:14px;font-size:.92rem">Luxury African safaris, wildlife encounters and cultural journeys across East and Southern Africa.</p></div>
+    <div><h4>Quick links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#destinations">Destinations</a></li><li><a href="#experiences">Safari Experiences</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#accommodation">Accommodation</a></li><li><a href="#fees">Park Fees</a></li></ul></div>
+    <div><h4>Destinations</h4><ul id="fdl"></ul></div>
+    <div><h4>Contact</h4><ul><li>Phone: [company phone]</li><li>Email: [company email]</li><li>Address: [company address]</li>
+      <li><a href="#contact">Facebook: [link]</a></li><li><a href="#contact">Instagram: [link]</a></li><li><a href="#contact">TikTok: [link]</a></li></ul></div>
+  </div>
+  <p class="copy">&copy; <span id="yr"></span> Enroute Mara Safaris. All rights reserved.</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div id="cap"></div>
+  <button class="lbb" id="close" aria-label="Close">&#10005;</button>
+  <button class="lbb" id="prev" aria-label="Previous image">&#10094;</button>
+  <img id="lbimg" alt="">
+  <button class="lbb" id="next" aria-label="Next image">&#10095;</button>
+  <div id="cnt"></div>
+</div>
+<!-- Destination detail -->
+<div class="ov" id="dm"><div class="dm" role="dialog" aria-modal="true"><img id="dmi" alt=""><div><h3 id="dmt"></h3><p id="dmp"></p>
+  <div class="cta"><a class="btn sm" id="dmb" href="#contact">Enquire about this destination</a><button class="btn sm ghost" style="color:var(--red);border-color:var(--red)" id="dmc">Close</button></div></div></div></div>
+
+<script>
+/* ===== CONFIG: add real company contacts here, then the enquiry form sends to them ===== */
+const CONFIG={whatsapp:"",/* e.g. "2547XXXXXXXX" */ email:""/* e.g. "info@example.com" */};
+
+/* ===== Park fees: edit this list to update the section ===== */
+const FEES=[{code:"NRA",amount:"$200"},{code:"NRC",amount:"$50"}];
+
+/* ===== Image sets (all supplied links) ===== */
+const I="https://i.ibb.co/";
+const HERO=I+"DPQX6Dfm/IMG-20261220-WA0000.jpg";
+const SETS={
+ main:{name:"Main Safari",imgs:["k61jjBKm/IMG-20261220-WA0001.jpg","wZ3GTYPp/IMG-20261220-WA0002.jpg","Qj6TfHRQ/IMG-20261220-WA0004.jpg","v6djSy9M/IMG-20261220-WA0003.jpg"]},
+ sun:{name:"Sundowners",imgs:["XkxRN2PP/41f170b8edb8b3329cb98bf40789f494.jpg","5hfxh3XD/792ef0cf7b3615527e49f1d96e817a02.jpg"]},
+ vil:{name:"Village Visits",imgs:["gbCpLWHF/01616e84cc62db32fb25f3c8c70116b3.jpg","bgF4vDFX/d9e0b19bb465e143f153062cd357b8f5.jpg","PbPqcLD/9f34be52531e88245db5e5b2eaa90ff3.jpg","dwnSyZmP/361a1369cabcbd1157ff17374deb3e7d.jpg","Pv0FXZVC/bffd7bdb6f067f3d7d94f84db641cd31.jpg"]},
+ bal:{name:"Balloon Safaris",imgs:["PGy4q4pB/23edacaa9a8fe2bddfe29aceff2ca824.jpg","Z1tLmztb/344ccfabd75714afa430d46499975ca1.jpg","cc1F6WBG/565dcccc84daf895428f295df49a394a.jpg","qM40fF6c/c2bad3591fc0cb07f7f431f229a80577.jpg"]},
+ acc:{name:"Accommodation",imgs:["ksZQDf0f/efce17294d37f324c11bf81def8df924.jpg","35L9crRs/c863a946612570ee05675ee2c917832a.jpg","DD2cfKXK/65230f811e312cf062eae0336a923dea.jpg","S7RhLRM8/7c286939459d8cfdad640edc54f6d2e1.jpg","0RrZB911/b3ccca8a8003fbc6fa594388b6f133ae.jpg","9kPtsFrw/79ff7879623a2eb37dd90fa932779684.jpg","HDHv6MMG/d33a881146ffb05feaf69457f2a5c9fc.jpg","hFTG7SDG/99b51d64815e2194d0f92960b2302402.jpg","5hVNyQYr/3363414311a6fe09cbf05069f3faa4cd.jpg","b50JKYTG/cf91d83d6947bc2670c869ac414705c8.jpg","YByh9fTk/30c090ea086f9a485ce0687fd8a82ad0.jpg"]}
+};
+for(const k in SETS)SETS[k].imgs=SETS[k].imgs.map(p=>I+p);
+const ALL=[HERO,...SETS.main.imgs,...SETS.sun.imgs,...SETS.vil.imgs,...SETS.bal.imgs];
+const pick=(k,i)=>SETS[k].imgs[i%SETS[k].imgs.length];
+
+/* ===== Destinations ===== */
+const DEST=[
+ ["Kenya",[
+  ["Maasai Mara National Reserve","Home of the Great Migration and Kenya's best big-cat viewing.","main",0],
+  ["Amboseli National Park","Elephant herds beneath the snows of Mount Kilimanjaro.","main",1],
+  ["Lake Nakuru National Park","A birdlife lake with rhino sanctuary and acacia woodland.","main",2],
+  ["Lake Naivasha","A freshwater Rift Valley lake with boat rides and walking safaris.","sun",0],
+  ["Samburu National Reserve","Dry northern country with rare species and vivid landscapes.","main",3],
+  ["Mount Kenya","Africa's second highest peak, with forests, trails and alpine lakes.","sun",1],
+  ["Ol Pejeta Conservancy","A conservancy known for rhino conservation and chimpanzee sanctuary.","bal",0],
+  ["Tsavo National Park","One of the world's largest parks, famed for red elephants.","vil",0],
+  ["Mombasa","Coastal old town, Swahili culture and Fort Jesus.","bal",1],
+  ["Nyali Beach","White sand and warm Indian Ocean water to end your safari.","bal",2]]],
+ ["Tanzania",[["Serengeti National Park","Endless plains, year-round predators and the migration river crossings.","bal",3]]],
+ ["Uganda",[["Uganda Safari Experiences","Gorilla trekking, chimpanzees, the Nile and lush national parks.","vil",1]]],
+ ["Rwanda",[["Rwanda Safari Experiences","Mountain gorillas, golden monkeys and green volcano country.","vil",2]]],
+ ["Botswana",[["Botswana Safari Experiences","The Okavango Delta, Chobe elephants and remote wilderness camps.","vil",3]]]
+];
+const D=document,$=s=>D.querySelector(s);
+const dest=$("#dest"),fd=$("#fdest"),fdl=$("#fdl");
+DEST.forEach(([c,list])=>{
+  dest.insertAdjacentHTML("beforeend",`<h3 class="country">${c}</h3><div class="grid">${list.map(([n,t,k,i])=>`
+   <article class="card"><div class="ph"><img class="lz" loading="lazy" src="${pick(k,i)}" alt="${n}"></div>
+   <div class="tx"><h3>${n}</h3><p>${t}</p><button class="btn sm" data-n="${n}" data-t="${t}" data-i="${pick(k,i)}">Explore Destination</button></div></article>`).join("")}</div>`);
+  list.forEach(([n])=>{fd.insertAdjacentHTML("beforeend",`<option>${n} (${c})</option>`);fdl.insertAdjacentHTML("beforeend",`<li><a href="#destinations">${n}</a></li>`)});
+});
+/* destination detail modal */
+dest.addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;
+  $("#dmt").textContent=b.dataset.n;$("#dmp").textContent=b.dataset.t+" Ask us to build a safari around it.";$("#dmi").src=b.dataset.i;$("#dmi").alt=b.dataset.n;
+  $("#dm").classList.add("on");$("#dmb").onclick=()=>{fd.value=[...fd.options].find(o=>o.text.startsWith(b.dataset.n)).value;closeDm()}});
+const closeDm=()=>$("#dm").classList.remove("on");
+$("#dmc").onclick=closeDm;$("#dm").onclick=e=>{if(e.target.id==="dm")closeDm()};
+
+/* ===== Experiences ===== */
+const EXP=[
+ ["Wildlife Game Drives","Explore Africa's incredible wildlife through guided game drives across famous national parks and reserves.","main"],
+ ["Sundowner Experiences","Enjoy breathtaking African sunsets in beautiful wilderness settings.","sun"],
+ ["Cultural and Village Visits","Experience African culture, traditions and authentic local community interactions.","vil"],
+ ["Hot Air Balloon Safaris","Experience spectacular aerial views of African wildlife and landscapes.","bal"],
+ ["Luxury Safari Accommodation","Enjoy comfortable and unforgettable stays in beautiful safari lodges, camps and hotels.","acc"]];
+$("#exp").innerHTML=EXP.map(([n,t,k])=>`<article class="card"><div class="ph"><img class="lz" loading="lazy" src="${SETS[k].imgs[0]}" alt="${n}"></div>
+ <div class="tx"><h3>${n}</h3><p>${t}</p><div class="cta"><button class="btn sm" data-open="${k}">Explore</button><a class="btn sm ghost" style="color:var(--red);border-color:var(--red)" href="#contact">Enquire</a></div></div></article>`).join("");
+$("#exp").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openLB(SETS[b.dataset.open].imgs,0,SETS[b.dataset.open].name)});
+
+/* ===== Gallery with category tabs ===== */
+const cats=["main","sun","vil","bal"],gal=$("#gal"),tabs=$("#tabs");
+let cur="all";
+const galImgs=k=>k==="all"?cats.flatMap(c=>SETS[c].imgs):SETS[k].imgs;
+function drawGal(k){cur=k;const imgs=galImgs(k);
+  gal.innerHTML=imgs.map((s,i)=>`<figure data-i="${i}"><img class="lz" loading="lazy" src="${s}" alt="Safari photo ${i+1}"></figure>`).join("");
+  tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));hookImgs()}
+tabs.innerHTML=`<button data-k="all">All</button>`+cats.map(c=>`<button data-k="${c}">${SETS[c].name}</button>`).join("");
+tabs.onclick=e=>{const b=e.target.closest("button");if(b)drawGal(b.dataset.k)};
+gal.onclick=e=>{const f=e.target.closest("figure");if(f)openLB(galImgs(cur),+f.dataset.i,cur==="all"?"Safari Gallery":SETS[cur].name)};
+$("#acc").innerHTML=SETS.acc.imgs.map((s,i)=>`<figure data-i="${i}"><img class="lz" loading="lazy" src="${s}" alt="Safari accommodation ${i+1}"></figure>`).join("");
+$("#acc").onclick=e=>{const f=e.target.closest("figure");if(f)openLB(SETS.acc.imgs,+f.dataset.i,"Accommodation")};
+
+/* ===== Fees ===== */
+$("#feeList").innerHTML=FEES.map(f=>`<div class="fee"><span>${f.code}</span><b>${f.amount}</b></div>`).join("");
+
+/* ===== About image ===== */
+$("#aboutImg").src=SETS.main.imgs[0];
+
+/* ===== Image fade-in on load ===== */
+function hookImgs(){D.querySelectorAll("img.lz:not(.ok)").forEach(im=>{const ok=()=>im.classList.add("ok");im.complete?ok():(im.onload=im.onerror=ok)})}
+drawGal("all");hookImgs();
+
+/* ===== Lightbox: prev / next / close / keys / swipe / counter ===== */
+let set=[],idx=0;const lb=$("#lb"),li=$("#lbimg");
+function show(i,anim=true){idx=(i+set.length)%set.length;
+  const go=()=>{li.src=set[idx];li.alt=$("#cap").textContent+" "+(idx+1);$("#cnt").textContent=(idx+1)+" / "+set.length;li.classList.remove("out")};
+  anim?(li.classList.add("out"),setTimeout(go,220)):go();
+  [set[(idx+1)%set.length],set[(idx-1+set.length)%set.length]].forEach(s=>{new Image().src=s})}
+function openLB(arr,i,name){set=arr;$("#cap").textContent=name;lb.classList.add("on");D.body.style.overflow="hidden";show(i,false)}
+function closeLB(){lb.classList.remove("on");D.body.style.overflow=""}
+$("#prev").onclick=()=>show(idx-1);$("#next").onclick=()=>show(idx+1);$("#close").onclick=closeLB;
+lb.onclick=e=>{if(e.target===lb)closeLB()};
+D.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLB();closeDm()}
+  if(!lb.classList.contains("on"))return;if(e.key==="ArrowLeft")show(idx-1);if(e.key==="ArrowRight")show(idx+1)});
+let sx=0;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?idx+1:idx-1)});
+
+/* ===== Nav ===== */
+const nav=$("#nav"),menu=$("#menu"),bg=$("#burger");
+const sc=()=>nav.classList.toggle("solid",scrollY>40);sc();addEventListener("scroll",sc,{passive:true});
+bg.onclick=()=>{const o=menu.classList.toggle("open");bg.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)};
+menu.onclick=e=>{if(e.target.tagName==="A"){menu.classList.remove("open");bg.classList.remove("open")}};
+$("#yr").textContent=new Date().getFullYear();
+
+/* ===== Enquiry form ===== */
+$("#enq").onsubmit=e=>{e.preventDefault();
+  const t=[...new FormData(e.target)].map(([k,v])=>`${k}: ${v}`).join("\n"),m=$("#fmsg");
+  const text="New safari enquiry - Enroute Mara Safaris\n\n"+t;
+  if(CONFIG.whatsapp){open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text),"_blank");m.textContent="Opening WhatsApp with your enquiry."}
+  else if(CONFIG.email){location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Safari enquiry")+"&body="+encodeURIComponent(text);m.textContent="Opening your email app with your enquiry."}
+  else{m.textContent="Thank you. Your enquiry is ready. Add a WhatsApp number or email in CONFIG to start receiving enquiries.";console.log(text)}};
+</script>
+</body>
+</html>
