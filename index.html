@@ -42,6 +42,16 @@ h2:after{content:"";display:block;width:60px;height:4px;background:var(--red);ma
 .guide .role{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.85rem;color:#555;margin-bottom:14px}
 .guide .btn{margin:16px 10px 0 0}
 @media(max-width:700px){.guide{grid-template-columns:1fr;text-align:center}.guide img{max-width:320px;margin:auto}}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:40px}
+.rev .st{color:#f5a623;font-size:1.2rem;letter-spacing:2px}
+.rev p{margin:10px 0;font-style:italic}
+.rev b{color:var(--red)}
+.empty{grid-column:1/-1;text-align:center;color:#666;background:#fff;border:2px dashed var(--red);border-radius:12px;padding:30px}
+.rform{max-width:600px;margin:auto;background:#fff;padding:26px;border-radius:12px;border-top:4px solid var(--red);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.rform h3{color:var(--red)}
+.stars{display:flex;gap:4px;font-size:2rem;color:#ccc;cursor:pointer}
+.stars span.on{color:#f5a623}
+.badge{display:inline-block;margin-top:10px;background:#fff0f2;color:var(--red);border:1px dashed var(--red);border-radius:20px;padding:2px 10px;font-size:.72rem;font-weight:700}
 .dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .dest ul{list-style:none;margin-top:8px}
 .dest li{padding:8px 0;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -89,7 +99,7 @@ nav.open{display:block}nav ul{flex-direction:column;padding:16px 20px;gap:12px}.
 <header><div class="wrap nav">
 <a href="#home" class="logo"><img src="https://i.ibb.co/DPQX6Dfm/IMG-20261220-WA0000.jpg" alt="Enroute Mara Safaris logo"><span>Enroute Mara Safaris</span></a>
 <nav id="nav"><ul>
-<li><a href="#about">About</a></li><li><a href="#guide">Guide</a></li><li><a href="#destinations">Destinations</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#sundowner">Sundowner</a></li><li><a href="#village">Village Visit</a></li><li><a href="#balloon">Balloon</a></li><li><a href="#stay">Stay</a></li><li><a href="#fees">Park Fees</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#about">About</a></li><li><a href="#guide">Guide</a></li><li><a href="#destinations">Destinations</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#sundowner">Sundowner</a></li><li><a href="#village">Village Visit</a></li><li><a href="#balloon">Balloon</a></li><li><a href="#stay">Stay</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#fees">Park Fees</a></li><li><a href="#contact">Contact</a></li>
 </ul></nav>
 <a class="btn hdr-btn" href="tel:+254729519245">📞 +254 729 519245</a>
 <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">☰</button>
@@ -138,12 +148,25 @@ nav.open{display:block}nav ul{flex-direction:column;padding:16px 20px;gap:12px}.
 <section class="alt" id="balloon"><div class="wrap"><h2>Balloon Safaris</h2><p class="sub">Float over the plains at sunrise for a view like no other.</p><div class="slider" data-key="balloon"></div></div></section>
 <section id="stay"><div class="wrap"><h2>Accommodations</h2><p class="sub">Comfortable places to rest after a day in the wild.</p><div class="slider" data-key="stay"></div></div></section>
 
-<section class="alt" id="fees"><div class="wrap">
+<section class="alt" id="reviews"><div class="wrap">
+<h2>Guest Reviews</h2><p class="sub">What our travellers say about their journeys.</p>
+<div class="reviews" id="rv"></div>
+<form class="rform" id="rf">
+<h3>Leave a Review</h3>
+<input id="rn" placeholder="Your name" required>
+<input id="rt" placeholder="Trip taken (e.g. Maasai Mara balloon safari)">
+<div class="stars" id="st" aria-label="Rating"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+<textarea id="rm" rows="4" placeholder="Share your experience" required></textarea>
+<button class="btn" type="submit">Send Review</button>
+</form>
+</div></section>
+
+<section id="fees"><div class="wrap">
 <h2>Park Fees</h2><p class="sub">Please confirm the latest rates when booking.</p>
 <table class="fees"><tr><th>Category</th><th>Fee</th></tr><tr><td>NRA</td><td>$200</td></tr><tr><td>NRC</td><td>$50</td></tr></table>
 </div></section>
 
-<section id="contact"><div class="wrap">
+<section class="alt" id="contact"><div class="wrap">
 <h2>Book Your Safari</h2><p class="sub">Send us your plans and we will reply quickly.</p>
 <div class="contact">
 <form id="f">
@@ -200,6 +223,22 @@ document.querySelectorAll('.slider').forEach(s=>{
 });
 document.querySelectorAll('.dest li').forEach(li=>{const p=li.textContent.trim();
  li.innerHTML='<span>📍 '+p+'</span><a class="inq" target="_blank" href="https://wa.me/254729519245?text='+encodeURIComponent('Hello Enroute Mara Safaris, I would like to inquire about a safari to '+p+'.')+'">Inquire</a>'});
+// Add real guest reviews here, e.g. {name:"Jane D.",trip:"Maasai Mara",rating:5,text:"Amazing trip!"}
+const REVIEWS=[
+{name:"Sample Guest 1",trip:"Maasai Mara safari",rating:5,text:"A wonderful safari from start to finish. We saw so much wildlife and the team looked after us the whole way.",sample:true},
+{name:"Sample Guest 2",trip:"Balloon safari",rating:5,text:"Floating over the plains at sunrise was the highlight of our trip. Well organised and very friendly.",sample:true},
+{name:"Sample Guest 3",trip:"Village visit",rating:4,text:"A warm welcome and a real insight into local culture. We would happily book again.",sample:true}];
+const rv=document.getElementById('rv');
+rv.innerHTML=REVIEWS.length?REVIEWS.map(r=>'<div class="card rev"><div class="st">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</div><p>“'+r.text+'”</p><b>'+r.name+'</b>'+(r.trip?'<div><small>'+r.trip+'</small></div>':'')+(r.sample?'<div class="badge">Sample review – replace before launch</div>':'')+'</div>').join(''):'<div class="empty">No reviews yet. Be the first to share your Enroute Mara Safaris experience below.</div>';
+let rate=0;const sp=document.querySelectorAll('#st span');
+function paint(n){sp.forEach((x,j)=>x.classList.toggle('on',j<n))}
+sp.forEach((x,j)=>{x.onclick=()=>{rate=j+1;paint(rate)};x.onmouseenter=()=>paint(j+1)});
+document.getElementById('st').onmouseleave=()=>paint(rate);
+document.getElementById('rf').onsubmit=e=>{e.preventDefault();
+ if(!rate){alert('Please tap the stars to give a rating.');return}
+ const v=id=>document.getElementById(id).value;
+ const t='New review for Enroute Mara Safaris\nName: '+v('rn')+'\nTrip: '+v('rt')+'\nRating: '+rate+'/5\nReview: '+v('rm');
+ window.open('https://wa.me/254729519245?text='+encodeURIComponent(t),'_blank')};
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value;
  const t='Hello Enroute Mara Safaris, I would like to book a safari.\nName: '+v('n')+'\nPhone: '+v('p')+'\nEmail: '+v('e')+'\nDestination: '+v('d')+'\nTravel date: '+v('t')+'\nMessage: '+v('m');
