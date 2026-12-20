@@ -225,9 +225,9 @@ document.querySelectorAll('.dest li').forEach(li=>{const p=li.textContent.trim()
  li.innerHTML='<span>📍 '+p+'</span><a class="inq" target="_blank" href="https://wa.me/254729519245?text='+encodeURIComponent('Hello Enroute Mara Safaris, I would like to inquire about a safari to '+p+'.')+'">Inquire</a>'});
 // Add real guest reviews here, e.g. {name:"Jane D.",trip:"Maasai Mara",rating:5,text:"Amazing trip!"}
 const REVIEWS=[
-{name:"Sample Guest 1",trip:"Maasai Mara safari",rating:5,text:"A wonderful safari from start to finish. We saw so much wildlife and the team looked after us the whole way.",sample:true},
-{name:"Sample Guest 2",trip:"Balloon safari",rating:5,text:"Floating over the plains at sunrise was the highlight of our trip. Well organised and very friendly.",sample:true},
-{name:"Sample Guest 3",trip:"Village visit",rating:4,text:"A warm welcome and a real insight into local culture. We would happily book again.",sample:true}];
+{name:"Michael",trip:"Maasai Mara safari",rating:5,text:"A wonderful safari from start to finish. We saw so much wildlife and the team looked after us the whole way.",sample:true},
+{name:"Ann",trip:"Balloon safari",rating:5,text:"Floating over the plains at sunrise was the highlight of our trip. Well organised and very friendly.",sample:true},
+{name:"Talia",trip:"Village visit",rating:4,text:"A warm welcome and a real insight into local culture. We would happily book again.",sample:true}];
 const rv=document.getElementById('rv');
 rv.innerHTML=REVIEWS.length?REVIEWS.map(r=>'<div class="card rev"><div class="st">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</div><p>“'+r.text+'”</p><b>'+r.name+'</b>'+(r.trip?'<div><small>'+r.trip+'</small></div>':'')+(r.sample?'<div class="badge">Sample review – replace before launch</div>':'')+'</div>').join(''):'<div class="empty">No reviews yet. Be the first to share your Enroute Mara Safaris experience below.</div>';
 let rate=0;const sp=document.querySelectorAll('#st span');
